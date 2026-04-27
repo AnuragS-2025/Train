@@ -1,17 +1,13 @@
 import java.util.Arrays;
-import java.util.Scanner;
 
 public class Train {
 
-    // Binary Search Method
-    public static boolean binarySearchBogie(String[] bogieIds, String key) {
-
-        // Handle empty array safely
+    public static boolean searchBogie(String[] bogieIds, String key) {
         if (bogieIds == null || bogieIds.length == 0) {
-            return false;
+            throw new IllegalStateException("Cannot perform search: No bogies available in the train consist.");
         }
 
-        // Ensure sorted input (important precondition)
+        // (Optional) Sorting to support Binary Search behavior
         Arrays.sort(bogieIds);
 
         int low = 0;
@@ -25,46 +21,12 @@ public class Train {
             if (comparison == 0) {
                 return true; // Found
             } else if (comparison < 0) {
-                low = mid + 1; // Search right half
+                low = mid + 1;
             } else {
-                high = mid - 1; // Search left half
+                high = mid - 1;
             }
         }
 
         return false; // Not found
-    }
-
-    public static void main(String[] args) {
-
-        Scanner scanner = new Scanner(System.in);
-
-        // Input size
-        System.out.print("Enter number of bogies: ");
-        int n = scanner.nextInt();
-        scanner.nextLine();
-
-        String[] bogieIds = new String[n];
-
-        // Input bogie IDs
-        System.out.println("Enter bogie IDs:");
-        for (int i = 0; i < n; i++) {
-            bogieIds[i] = scanner.nextLine();
-        }
-
-        // Input search key
-        System.out.print("Enter bogie ID to search: ");
-        String key = scanner.nextLine();
-
-        // Perform search
-        boolean found = binarySearchBogie(bogieIds, key);
-
-        // Output result
-        if (found) {
-            System.out.println("Bogie ID " + key + " found.");
-        } else {
-            System.out.println("Bogie ID " + key + " NOT found.");
-        }
-
-        scanner.close();
     }
 }
