@@ -1,47 +1,68 @@
+import java.util.Arrays;
 import java.util.Scanner;
 
-public class Train{
+public class Train {
 
-    // Linear Search Method
-    public static boolean searchBogie(String[] bogieIds, String key) {
-        for (int i = 0; i < bogieIds.length; i++) {
-            if (bogieIds[i].equals(key)) {  // safe string comparison
-                return true; // Early termination when found
+    // Binary Search Method
+    public static boolean binarySearchBogie(String[] bogieIds, String key) {
+
+        // Handle empty array safely
+        if (bogieIds == null || bogieIds.length == 0) {
+            return false;
+        }
+
+        // Ensure sorted input (important precondition)
+        Arrays.sort(bogieIds);
+
+        int low = 0;
+        int high = bogieIds.length - 1;
+
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+
+            int comparison = bogieIds[mid].compareTo(key);
+
+            if (comparison == 0) {
+                return true; // Found
+            } else if (comparison < 0) {
+                low = mid + 1; // Search right half
+            } else {
+                high = mid - 1; // Search left half
             }
         }
-        return false; // Not found after full traversal
+
+        return false; // Not found
     }
 
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
 
-        // Step 1: Input number of bogies
+        // Input size
         System.out.print("Enter number of bogies: ");
         int n = scanner.nextInt();
-        scanner.nextLine(); // consume newline
+        scanner.nextLine();
 
-        // Step 2: Create array
         String[] bogieIds = new String[n];
 
-        // Step 3: Input bogie IDs
+        // Input bogie IDs
         System.out.println("Enter bogie IDs:");
         for (int i = 0; i < n; i++) {
             bogieIds[i] = scanner.nextLine();
         }
 
-        // Step 4: Input search key
+        // Input search key
         System.out.print("Enter bogie ID to search: ");
-        String searchKey = scanner.nextLine();
+        String key = scanner.nextLine();
 
-        // Step 5: Perform search
-        boolean found = searchBogie(bogieIds, searchKey);
+        // Perform search
+        boolean found = binarySearchBogie(bogieIds, key);
 
-        // Step 6: Display result
+        // Output result
         if (found) {
-            System.out.println("Bogie ID " + searchKey + " found in the train consist.");
+            System.out.println("Bogie ID " + key + " found.");
         } else {
-            System.out.println("Bogie ID " + searchKey + " NOT found in the train consist.");
+            System.out.println("Bogie ID " + key + " NOT found.");
         }
 
         scanner.close();
